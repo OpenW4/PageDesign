@@ -101,7 +101,10 @@ pub use services::{
     WindowFrameFn, WriteFn,
 };
 pub(crate) use state::second_window_viewport;
-pub use state::{CanvasCache, HiddenPanels, ImportRequest, ImportedFile, PdfExportSettings, Perf, SavedWorkspace, ScreenMode, Shown, UiState, View};
+pub use state::{
+    CanvasCache, HiddenPanels, ImportRequest, ImportedFile, PdfExportSettings, Perf, SavedWorkspace, ScreenMode, Shown, UiState, View,
+    next_import_batch,
+};
 
 /// The bounded admission policy for `ui.screenshot` captures.
 pub(crate) const SCREENSHOT_MAX_REQUESTS: usize = 4;
@@ -240,6 +243,9 @@ pub struct DesignApp {
     pub pane: u8,
     /// The pane last clicked (menu zoom and scroll go there).
     pub focus_pane: u8,
+    /// The document that was active when Home was pressed: the start screen shows over it until another document is
+    /// opened or a tab is picked.
+    pub(crate) home_over: Option<u64>,
     pub other_pane: Option<(CanvasCache, Option<egui::Rect>)>,
     /// Power Zoom in progress: the zoom to return to and the canvas point it will centre on.
     pub power_zoom: Option<(f64, designcraft_geom::Point)>,
